@@ -1,0 +1,6 @@
+*/alf_data_dev/
+*/target/
+*/.idea
+*/*.iml
+pom.xml.versionsBackup
+/.idea/

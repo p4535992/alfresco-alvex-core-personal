@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<model
+  name="alvexreg:registers_model"
+  xmlns="http://www.alfresco.org/model/dictionary/1.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.alfresco.org/model/dictionary/1.0
+                                       modelSchema.xsd">
+
+  <description>Alvex Registers Model</description>
+  <author>ITD Systems</author>
+  <published>2017-12-28</published>
+  <version>1.0</version>
+
+  <imports>
+    <import uri="http://www.alfresco.org/model/dictionary/1.0" prefix="d"/>
+    <import uri="http://www.alfresco.org/model/content/1.0" prefix="cm"/>
+    <import uri="http://www.alfresco.org/model/system/1.0" prefix="sys"/>
+  </imports>
+
+  <namespaces>
+    <namespace uri="http://alvexcore.com/prefix/alvexreg" prefix="alvexreg"/>
+  </namespaces>
+
+  <types>
+    <type name="alvexreg:register">
+      <title>Register container type</title>
+      <parent>cm:folder</parent>
+      <properties>
+        <property name="alvexreg:registerItemType">
+          <title>Register Item Type</title>
+          <description>Determines which Data Dictionary type will be used when create new items within the Register.</description>
+          <type>d:text</type>
+          <mandatory>false</mandatory>
+          <index enabled="true"/>
+        </property>
+      </properties>
+      <associations/>
+      <overrides/>
+      <mandatory-aspects/>
+    </type>
+    <type name="alvexreg:registerItem">
+      <title>Register parent type</title>
+      <parent>cm:content</parent>
+      <properties>
+        <property name="alvexreg:id">
+          <type>d:text</type>
+          <mandatory>true</mandatory>
+          <index enabled="true">
+            <atomic>true</atomic>
+            <stored>true</stored>
+            <tokenised>both</tokenised>
+          </index>
+        </property>
+        <!-- System field, may be configured per register type with overrides -->
+        <property name="alvexreg:displayNameConfig">
+          <type>d:text</type>
+          <mandatory>true</mandatory>
+          <default>${alvexreg:id}</default>
+          <index enabled="false"/>
+        </property>
+      </properties>
+      <associations>
+        <association name="alvexreg:files">
+          <source>
+            <mandatory>false</mandatory>
+            <many>true</many>
+          </source>
+          <target>
+            <class>cm:content</class>
+            <mandatory>false</mandatory>
+            <many>true</many>
+          </target>
+        </association>
+      </associations>
+      <overrides/>
+      <mandatory-aspects/>
+    </type>
+    <type name="alvexreg:invoice">
+      <parent>alvexreg:registerItem</parent>
+      <properties>
+        <property name="alvexreg:invoiceSummary">
+          <type>d:text</type>
+          <index enabled="true">
+            <atomic>true</atomic>
+            <stored>true</stored>
+            <tokenised>both</tokenised>
+          </index>
+        </property>
+        <property name="alvexreg:invoiceDate">
+          <type>d:date</type>
+          <mandatory>true</mandatory>
+          <index enabled="true">
+            <atomic>true</atomic>
+            <stored>true</stored>
+            <tokenised>both</tokenised>
+          </index>
+        </property>
+        <property name="alvexreg:invoicePaymentDate">
+          <type>d:date</type>
+          <index enabled="true">
+            <atomic>true</atomic>
+            <stored>true</stored>
+            <tokenised>both</tokenised>
+          </index>
+        </property>
+        <property name="alvexreg:invoiceAmount">
+          <type>d:float</type>
+          <index enabled="true">
+            <atomic>true</atomic>
+            <stored>true</stored>
+            <tokenised>both</tokenised>
+          </index>
+        </property>
+        <property name="alvexreg:invoiceCurrency">
+          <type>d:text</type>
+          <index enabled="true">
+            <atomic>true</atomic>
+            <stored>true</stored>
+            <tokenised>both</tokenised>
+          </index>
+        </property>
+        <property name="alvexreg:invoiceIsPaid">
+          <type>d:boolean</type>
+          <index enabled="true">
+            <atomic>true</atomic>
+            <stored>true</stored>
+            <tokenised>both</tokenised>
+          </index>
+        </property>
+        <property name="alvexreg:invoiceContractor">
+          <type>d:text</type>
+          <mandatory>true</mandatory>
+          <index enabled="true">
+            <atomic>true</atomic>
+            <stored>true</stored>
+            <tokenised>both</tokenised>
+          </index>
+        </property>
+        <property name="alvexreg:invoiceExpiryDate">
+          <type>d:date</type>
+          <index enabled="true">
+            <atomic>true</atomic>
+            <stored>true</stored>
+            <tokenised>both</tokenised>
+          </index>
+        </property>
+      </properties>
+      <associations>
+        <association name="alvexreg:invoiceLinkedDocuments">
+          <source>
+            <mandatory>false</mandatory>
+            <many>true</many>
+          </source>
+          <target>
+            <class>alvexreg:registerItem</class>
+            <mandatory>false</mandatory>
+            <many>true</many>
+          </target>
+        </association>
+        <association name="alvexreg:invoiceDocumentManager">
+          <source>
+            <mandatory>false</mandatory>
+            <many>true</many>
+          </source>
+          <target>
+            <class>cm:person</class>
+            <mandatory>false</mandatory>
+            <many>false</many>
+          </target>
+        </association>
+      </associations>
+      <overrides>
+        <property name="alvexreg:displayNameConfig">
+          <default>${alvexreg:id} - ${alvexreg:invoiceDate} (${alvexreg:invoiceContractor})</default>
+        </property>
+      </overrides>
+    </type>
+    <type name="alvexreg:contract">
+      <parent>alvexreg:registerItem</parent>
+      <properties>
+        <property name="alvexreg:contractDate">
+          <type>d:date</type>
+          <mandatory>true</mandatory>
+          <index enabled="true">
+            <atomic>true</atomic>
+            <stored>true</stored>
+            <tokenised>both</tokenised>
+          </index>
+        </property>
+        <property name="alvexreg:contractSummary">
+          <type>d:text</type>
+          <index enabled="true">
+            <atomic>true</atomic>
+            <stored>true</stored>
+            <tokenised>both</tokenised>
+          </index>
+        </property>
+        <property name="alvexreg:contractContractor">
+          <type>d:text</type>
+          <mandatory>true</mandatory>
+          <index enabled="true">
+            <atomic>true</atomic>
+            <stored>true</stored>
+            <tokenised>both</tokenised>
+          </index>
+        </property>
+        <property name="alvexreg:contractStatus">
+          <type>d:text</type>
+          <mandatory>true</mandatory>
+          <default>draft</default>
+          <index enabled="true">
+            <atomic>true</atomic>
+            <stored>true</stored>
+            <tokenised>both</tokenised>
+          </index>
+          <constraints>
+            <constraint name="alvexreg:contractStatusConstraint" type="LIST">
+              <parameter name="allowedValues">
+                <list>
+                  <value>draft</value>
+                  <value>signed</value>
+                  <value>archived</value>
+                </list>
+              </parameter>
+            </constraint>
+          </constraints>
+        </property>
+        <property name="alvexreg:contractLocation">
+					<type>d:text</type>
+					<index enabled="true">
+						<atomic>true</atomic>
+						<stored>true</stored>
+						<tokenised>both</tokenised>
+					</index>
+				</property>
+      </properties>
+      <associations>
+        <association name="alvexreg:contractLinkedDocuments">
+          <source>
+            <mandatory>false</mandatory>
+            <many>true</many>
+          </source>
+          <target>
+            <class>alvexreg:registerItem</class>
+            <mandatory>false</mandatory>
+            <many>true</many>
+          </target>
+        </association>
+        <association name="alvexreg:contractDocumentManager">
+          <source>
+            <mandatory>false</mandatory>
+            <many>true</many>
+          </source>
+          <target>
+            <class>cm:person</class>
+            <mandatory>false</mandatory>
+            <many>false</many>
+          </target>
+        </association>
+				<association name="alvexreg:contractSignatory">
+					<source>
+						<mandatory>false</mandatory>
+						<many>true</many>
+					</source>
+					<target>
+						<class>cm:person</class>
+						<mandatory>false</mandatory>
+						<many>true</many>
+					</target>
+				</association>
+			</associations>
+      <overrides>
+        <property name="alvexreg:displayNameConfig">
+          <default>${alvexreg:id} - ${alvexreg:contractDate} (${alvexreg:contractContractor})</default>
+        </property>
+      </overrides>
+    </type>
+  </types>
+
+</model>
